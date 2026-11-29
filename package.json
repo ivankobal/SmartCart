@@ -11,7 +11,9 @@
     "prepare": "husky",
     "format": "prettier --write \"src/**/*.{js,jsx,json,css}\"",
     "cypress:open": "cypress open",
-    "cypress:run": "cypress run"
+    "cypress:run": "cypress run",
+    "test:comp": "cypress run --component",
+    "test:open": "cypress open --component"
   },
   "dependencies": {
     "react": "^19.2.8",
@@ -20,6 +22,7 @@
     "src": "^1.1.2"
   },
   "devDependencies": {
+    "@cypress/code-coverage": "^4.1.3",
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
@@ -33,7 +36,8 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prettier": "^3.9.10",
-    "vite": "^8.3.0"
+    "vite": "^8.3.0",
+    "vite-plugin-istanbul": "^9.0.1"
   },
   "lint-staged": {
     "src/**/*.{js,jsx,css,json}": [

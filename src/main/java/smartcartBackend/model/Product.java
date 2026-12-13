@@ -3,6 +3,9 @@ package smartcartBackend.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Setter
 @Getter
 @NoArgsConstructor
 @Entity
@@ -48,25 +51,4 @@ public class Product {
         this.img = img;
     }
 
-    public void setId(Long id) { this.id = id; }
-
-    public void setTitle(String title) { this.title = title; }
-
-    public void setBrand(String brand) { this.brand = brand; }
-
-    public void setSection(String section) { this.section = section; }
-
-    public void setCategory(String category) { this.category = category; }
-
-    public void setNumericPrice(Double numericPrice) { this.numericPrice = numericPrice; }
-
-    public void setPrice(String price) { this.price = price; }
-
-    public void setSpecs(String specs) { this.specs = specs; }
-
-    public void setImg(String img) { this.img = img; }
-
-    public void setShopName(String shopName) { this.shopName = shopName; }
-
-    public void setSourceUrl(String sourceUrl) { this.sourceUrl = sourceUrl; }
 }

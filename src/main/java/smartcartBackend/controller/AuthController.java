@@ -1,61 +1,49 @@
 package smartcartBackend.controller;
 
-
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import smartcartBackend.repository.UserRepository;
+import smartcartBackend.dto.request.LoginRequest;
+import smartcartBackend.dto.request.SignupRequest;
+import smartcartBackend.dto.response.AuthResponse;
 import smartcartBackend.model.User;
+import smartcartBackend.service.AuthService;
 
 import java.util.Map;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private final UserRepository userRepository;
+    private final AuthService authService;
 
-    public AuthController(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public AuthController(AuthService authService) {
+        this.authService = authService;
     }
 
     @PostMapping("/signup")
-    public Map<String, Object> signup(@RequestBody Map<String, String> userData) {
-        String email = userData.get("email");
-        String password = userData.get("password");
-        String name = userData.get("name");
-
-        if (userRepository.existsByEmail(email)) {
-            return Map.of("success", false, "message", "This email already exists!");
-        }
-
-        User newUser = new User(name, email, password);
-        userRepository.save(newUser);
-
-        return Map.of(
-                "success", true,
-                "token", "mock-jwt-token-" + newUser.getId(),
-                "name", newUser.getName(),
-                "email", newUser.getEmail()
-        );
+    public ResponseEntity<AuthResponse> signup(@Valid @RequestBody SignupRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(authService.signup(request));
     }
 
     @PostMapping("/login")
-    public Map<String, Object> login(@RequestBody Map<String, String> credentials) {
-        String email = credentials.get("email");
-        String password = credentials.get("password");
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.login(request));
+    }
 
-        Optional<User> userOpt = userRepository.findByEmail(email);
-
-        if (userOpt.isPresent() && userOpt.get().getPassword().equals(password)) {
-            User user = userOpt.get();
-            return Map.of(
-                    "success", true,
-                    "token", "mock-jwt-token-" + user.getId(),
-                    "name", user.getName(),
-                    "email", user.getEmail()
-            );
+    @GetMapping("/me")
+    public ResponseEntity<?> getCurrentUser(@AuthenticationPrincipal User user) {
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("success", false, "message", "Not authenticated"));
         }
-
-        return Map.of("success", false, "message", "Invalid email or password");
+        return ResponseEntity.ok(Map.of(
+                "success", true,
+                "id", user.getId(),
+                "name", user.getName(),
+                "email", user.getEmail()
+        ));
     }
 }

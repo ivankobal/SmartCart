@@ -1,16 +1,13 @@
-# Compiled class file & Maven
 target/
 !.mvn/wrapper/maven-wrapper.jar
 *.class
 *.log
 
-# Node & Vite
 node_modules/
 dist/
 dist-ssr/
 *.local
 
-# IDEs & OS
 .idea/
 *.iml
 .vscode/

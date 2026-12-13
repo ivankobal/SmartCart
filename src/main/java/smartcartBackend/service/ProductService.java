@@ -3,7 +3,9 @@ package smartcartBackend.service;
 import jakarta.annotation.PostConstruct;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import smartcartBackend.exception.ApiException;
 import smartcartBackend.model.Product;
 import smartcartBackend.repository.ProductRepository;
 import smartcartBackend.repository.ProductSpecification;
@@ -77,6 +79,6 @@ public class ProductService {
 
     public Product getProductById(Long id) {
         return productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found with id: " + id));
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Product not found with id: " + id));
     }
 }

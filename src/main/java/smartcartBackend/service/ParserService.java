@@ -24,6 +24,7 @@ public class ParserService {
         this.strategies = strategies;
         this.productRepository = productRepository;
     }
+
     public List<Product> parseBulkFromPage(String pageUrl, String linkCssSelector, String section, String category, int limit) throws Exception {
         Document doc = Jsoup.connect(pageUrl)
                 .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -53,7 +54,6 @@ public class ParserService {
                 savedProducts.add(saved);
                 Thread.sleep(700);
             } catch (Exception ignored) {
-
             }
         }
         return savedProducts;

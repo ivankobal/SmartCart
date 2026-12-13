@@ -11,5 +11,4 @@ public class SmartcartBackendApplication {
     public static void main(String[] args) {
         SpringApplication.run(SmartcartBackendApplication.class, args);
     }
-
 }

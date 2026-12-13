@@ -13,7 +13,10 @@
     "cypress:open": "cypress open",
     "cypress:run": "cypress run",
     "test:comp": "cypress run --component",
-    "test:open": "cypress open --component"
+    "test:open": "cypress open --component",
+    "test:e2e:raw": "cypress run --e2e",
+    "test:e2e": "start-server-and-test dev http://localhost:5173 test:e2e:raw",
+    "test:e2e:open": "start-server-and-test dev http://localhost:5173 \"cypress open --e2e\""
   },
   "dependencies": {
     "react": "^19.2.8",
@@ -35,6 +38,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prettier": "^3.9.10",
+    "start-server-and-test": "^2.0.11",
     "vite": "^8.3.0",
     "vite-plugin-istanbul": "^9.0.1"
   },

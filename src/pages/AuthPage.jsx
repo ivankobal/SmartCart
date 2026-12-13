@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../hooks/useAuth';
+import { useAuth } from '../context/AuthContext.jsx';
 import styles from './AuthPage.module.css';
 
 export default function AuthPage() {
@@ -10,6 +10,7 @@ export default function AuthPage() {
   });
 
   const [error, setError] = useState('');
+  const [oauthNotice, setOauthNotice] = useState('');
   const { login, isAuthLoading } = useAuth();
   const navigate = useNavigate();
 
@@ -21,8 +22,14 @@ export default function AuthPage() {
     }));
   };
 
+  const handleOAuthClick = (provider) => {
+    setError('');
+    setOauthNotice(`${provider} sign-in is coming soon!`);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setOauthNotice('');
 
     if (!formData.email || !formData.password) {
       setError('Fill all fields');
@@ -41,7 +48,7 @@ export default function AuthPage() {
   };
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <div className={styles.authCard}>
         <div className={styles.icon}>🏠</div>
 
@@ -98,6 +105,7 @@ export default function AuthPage() {
             type="button"
             className={`${styles.btn} ${styles.btnBlue}`}
             disabled={isAuthLoading}
+            onClick={() => handleOAuthClick('Microsoft')}
           >
             Sign in with Microsoft
           </button>
@@ -106,9 +114,24 @@ export default function AuthPage() {
             type="button"
             className={`${styles.btn} ${styles.btnDark}`}
             disabled={isAuthLoading}
+            onClick={() => handleOAuthClick('Google')}
           >
             Sign in with Google
           </button>
+
+          {oauthNotice && (
+            <div
+              role="status"
+              style={{
+                color: '#9ca3af',
+                fontSize: '13px',
+                marginTop: '6px',
+                textAlign: 'center',
+              }}
+            >
+              {oauthNotice}
+            </div>
+          )}
         </form>
       </div>
 
@@ -118,6 +141,6 @@ export default function AuthPage() {
           Sign up
         </NavLink>
       </div>
-    </main>
+    </div>
   );
 }

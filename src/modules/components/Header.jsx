@@ -7,13 +7,13 @@ import {
 } from 'react-router-dom';
 import styles from './Header.module.css';
 import { useShop } from '../../context/ShopContext.jsx';
-import { storageService } from '../../services/storageService.js';
+import { useAuth } from '../../context/AuthContext.jsx';
 import { useDebounce } from '../../hooks/useDebounce.js';
 import { CartIcon, SearchIcon, UserIcon, CloseIcon } from './Icons.jsx';
 
 export default function Header() {
   const location = useLocation();
-  const isAuthenticated = !!storageService.getToken();
+  const { isAuthenticated } = useAuth();
 
   const { compareList, cartSummary } = useShop();
   const [searchParams, setSearchParams] = useSearchParams();

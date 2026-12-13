@@ -1,6 +1,7 @@
 import { storageService } from '../services/storageService';
 
-const API_BASE_URL = 'http://localhost:8080/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
 
 function buildHeaders(customHeaders = {}) {
   const token = storageService.getToken();
@@ -17,7 +18,7 @@ async function handleResponseError(response) {
     const errorData = await response.json();
     errorMessage = errorData.message || errorMessage;
   } catch {
-    // Ignoring everynone
+    // Ignoring non-JSON error body
   }
   return new Error(errorMessage);
 }

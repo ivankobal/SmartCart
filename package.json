@@ -18,8 +18,7 @@
   "dependencies": {
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.4",
-    "src": "^1.1.2"
+    "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
     "@cypress/code-coverage": "^4.1.3",

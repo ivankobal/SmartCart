@@ -23,12 +23,12 @@ export default function ProductDetailPage() {
 
   if (!product) {
     return (
-      <main className={styles.main}>
+      <div className={styles.main}>
         <h2>Loading product #{id} or product not found...</h2>
         <button onClick={() => navigate('/catalog')} className={styles.btn}>
           ← Back to Catalog
         </button>
-      </main>
+      </div>
     );
   }
 
@@ -46,7 +46,7 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <div className={styles.breadcrumbs}>
         <span
           onClick={() => navigate('/home')}
@@ -144,6 +144,6 @@ export default function ProductDetailPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

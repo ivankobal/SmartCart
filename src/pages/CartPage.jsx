@@ -7,7 +7,7 @@ export default function CartPage() {
     useShop();
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <div className={styles.headerRow}>
         <h1 className={styles.pageTitle}>
           Shopping Cart ({cartSummary.totalItems})
@@ -106,6 +106,6 @@ export default function CartPage() {
           </aside>
         </div>
       )}
-    </main>
+    </div>
   );
 }

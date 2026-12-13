@@ -50,7 +50,7 @@ export default function ComparePage() {
   };
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <div className={styles.topBar}>
         <div className={styles.controls}>
           <Link to="/catalog" className={`${styles.btn} ${styles.btnWhite}`}>
@@ -261,6 +261,6 @@ export default function ComparePage() {
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 }

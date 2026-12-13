@@ -82,7 +82,7 @@ export default function CatalogPage() {
       : null;
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <nav className={styles.breadcrumbs}>
         Home &gt; Catalog{' '}
         {activeSectionObj ? `> ${activeSectionObj.shortTitle}` : ''}
@@ -216,6 +216,6 @@ export default function CatalogPage() {
           Showing {products.length} items
         </div>
       </div>
-    </main>
+    </div>
   );
 }

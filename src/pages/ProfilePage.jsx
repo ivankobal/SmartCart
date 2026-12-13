@@ -1,16 +1,13 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../hooks/useAuth';
-import { storageService } from '../services/storageService';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useShop } from '../context/ShopContext.jsx';
 import styles from './ProfilePage.module.css';
 import { UserIcon } from '../modules/components/Icons.jsx';
 
 export default function ProfilePage() {
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const { cart, cartSummary, removeFromCart } = useShop();
-
-  const user = storageService.getUser();
 
   const handleLogout = () => {
     logout();
@@ -19,7 +16,7 @@ export default function ProfilePage() {
 
   if (!user) {
     return (
-      <main className={styles.main}>
+      <div className={styles.main}>
         <div className={`${styles.section} ${styles.authPrompt}`}>
           <h2>Sign in to Your Account</h2>
           <p className={styles.authPromptText}>
@@ -29,12 +26,12 @@ export default function ProfilePage() {
             Sign In / Register
           </button>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <div className={styles.profileCard}>
         <div className={styles.avatar}>
           <UserIcon size={28} />
@@ -113,6 +110,6 @@ export default function ProfilePage() {
       <button onClick={handleLogout} className={styles.logoutBtn}>
         Sign Out
       </button>
-    </main>
+    </div>
   );
 }

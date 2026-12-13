@@ -17,7 +17,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <section className={styles.hero}>
         <h1 className={styles.title}>SmartCart — Best Price Aggregator</h1>
         <p className={styles.subtitle}>
@@ -53,6 +53,6 @@ export default function HomePage() {
           </Link>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './CheckoutPage.module.css';
 import { useShop } from '../context/ShopContext.jsx';
-import { storageService } from '../services/storageService.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { CheckCircleIcon } from '../modules/components/Icons.jsx';
 
 export default function CheckoutPage() {
   const { cart, cartSummary, clearCart } = useShop();
-  const savedUser = storageService.getUser();
+  const { user: savedUser } = useAuth();
 
   const [formData, setFormData] = useState({
     fullName: savedUser?.name || '',
@@ -48,7 +48,7 @@ export default function CheckoutPage() {
 
   if (confirmedOrderId) {
     return (
-      <main className={styles.main}>
+      <div className={styles.main}>
         <div className={styles.successState}>
           <div className={styles.successIcon}>
             <CheckCircleIcon size={44} />
@@ -69,13 +69,13 @@ export default function CheckoutPage() {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (cart.length === 0) {
     return (
-      <main className={styles.main}>
+      <div className={styles.main}>
         <div className={styles.successState}>
           <h2>Your cart is empty</h2>
           <p>Add products from the catalog before proceeding to checkout.</p>
@@ -85,12 +85,12 @@ export default function CheckoutPage() {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <Link to="/cart" className={styles.backLink}>
         ← Back to Cart
       </Link>
@@ -284,6 +284,6 @@ export default function CheckoutPage() {
           </button>
         </aside>
       </form>
-    </main>
+    </div>
   );
 }

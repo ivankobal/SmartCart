@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../hooks/useAuth';
+import { useAuth } from '../context/AuthContext.jsx';
 import styles from './RegisterPage.module.css';
 
 export default function RegisterPage() {
@@ -11,6 +11,7 @@ export default function RegisterPage() {
   });
 
   const [error, setError] = useState('');
+  const [oauthNotice, setOauthNotice] = useState('');
   const { signup, isAuthLoading } = useAuth();
   const navigate = useNavigate();
 
@@ -22,9 +23,15 @@ export default function RegisterPage() {
     }));
   };
 
+  const handleOAuthClick = (provider) => {
+    setError('');
+    setOauthNotice(`${provider} sign-up is coming soon!`);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setOauthNotice('');
 
     if (!formData.name.trim() || !formData.email.trim() || !formData.password) {
       setError('Please fill in all fields!');
@@ -46,7 +53,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <div className={styles.authCard}>
         <div className={styles.icon}>🏠</div>
 
@@ -115,6 +122,7 @@ export default function RegisterPage() {
             type="button"
             className={`${styles.btn} ${styles.btnBlue}`}
             disabled={isAuthLoading}
+            onClick={() => handleOAuthClick('Microsoft')}
           >
             Sign up with Microsoft
           </button>
@@ -123,9 +131,24 @@ export default function RegisterPage() {
             type="button"
             className={`${styles.btn} ${styles.btnDark}`}
             disabled={isAuthLoading}
+            onClick={() => handleOAuthClick('Google')}
           >
             Sign up with Google
           </button>
+
+          {oauthNotice && (
+            <div
+              role="status"
+              style={{
+                color: '#9ca3af',
+                fontSize: '13px',
+                marginTop: '6px',
+                textAlign: 'center',
+              }}
+            >
+              {oauthNotice}
+            </div>
+          )}
         </form>
       </div>
 
@@ -135,6 +158,6 @@ export default function RegisterPage() {
           Sign in
         </NavLink>
       </div>
-    </main>
+    </div>
   );
 }
